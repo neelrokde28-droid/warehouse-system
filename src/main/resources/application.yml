@@ -1,0 +1,41 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/wms
+    username: wms_user
+    password: wms_password
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+wms:
+  security:
+    jwt-secret: "change-this-to-a-long-secret-key-for-production"
+    jwt-expiry-ms: 86400000
+  openai:
+    api-key: "${OPENAI_API_KEY:}"
+    model: "gpt-4o-mini"
+  voice:
+    api-key: "${VOICE_API_KEY:}"
+    stt-provider: "${STT_PROVIDER:simulated}"
+    stt-url: "${VOICE_STT_URL:}"
+    vosk-model-path: "${VOSK_MODEL_PATH:}"
+    vosk-sample-rate: "${VOSK_SAMPLE_RATE:16000}"
+    google-stt-api-key: "${GOOGLE_STT_API_KEY:}"
+    google-stt-language: "${GOOGLE_STT_LANGUAGE:en-US}"
+    google-stt-sample-rate: "${GOOGLE_STT_SAMPLE_RATE:16000}"
+    google-stt-encoding: "${GOOGLE_STT_ENCODING:LINEAR16}"
+    tts-url: "${VOICE_TTS_URL:}"
+    openai-tts-model: "${OPENAI_TTS_MODEL:gpt-4o-mini-tts}"
+    openai-tts-voice: "${OPENAI_TTS_VOICE:alloy}"
+    openai-tts-format: "${OPENAI_TTS_FORMAT:mp3}"

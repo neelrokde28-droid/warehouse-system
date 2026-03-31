@@ -1,0 +1,7 @@
+.env
+.idea/
+.vscode/
+.m2/
+.DS_Store
+target/
+.github/java-upgrade/
